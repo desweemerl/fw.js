@@ -9,7 +9,7 @@
 var fw = require('../../Core');
 var FocusableElement = require('../FocusableElement');
 var FileUploadSource = require('../../source/FileUploadSource');
-var I18n = require('../i18n/I18n');
+var I18n = require('../../i18n/I18n');
 var i18nForm = require('../../nls/form');
 var KeyboardManager = require('../KeyboardManager');
 

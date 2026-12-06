@@ -389,9 +389,7 @@ var I18n = {
      * @param {Object} dictionary - dictionary
      */
     addDictionary: function() {
-        var regName = register[name] = register[name] || { cache: {} };
-        var cache = regName.cache;
-        var name, locale, dictionary;
+        var name, locale, dictionary, cache;
 
         function addDictForLocale(locale, dict) {
             var localeArray;
@@ -431,6 +429,9 @@ var I18n = {
                 origin:     '"addDictionary" function'
             });
         }
+
+        register[name] = register[name] || { cache: {} };
+        cache = register[name].cache;
 
         if (locale !== undefined) {
             addDictForLocale(locale, dictionary);
@@ -480,13 +481,13 @@ var I18n = {
             } else if (dictionary instanceof Array) {
                 for (n = dictionary.length - 1; n >= 0; n--) {
                     messageTr = processDictionary(dictionary[n]);
-                    if (!fw.isEmptyString(messageTr)) return messageTr;
+                    if (!types.isEmptyString(messageTr)) return messageTr;
                 }
             } else if (types.isObject(dictionary)) {
                 messageTr = getMessage(dictionary);
             }
 
-            return fw.isEmptyString(messageTr) ? null : messageTr;
+            return types.isEmptyString(messageTr) ? null : messageTr;
         }
 
         if (types.isEmptyString(options.message)) return '';

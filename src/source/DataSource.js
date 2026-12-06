@@ -13,7 +13,6 @@ var SourceError = require('../error/SourceError');
 var types = require('../types');
 var utils = require('../utils');
 var ValidatorFactory = require('../validator/ValidatorFactory');
-var id = 0;
 
 /**
  * Create an instance of fw/source/DataSource associated with all form elements
@@ -57,21 +56,8 @@ class DataSource extends Source {
         else {
             this.model = ObjectModel({ observers: this.config.observers }); // jshint ignore:line
         }
-        this.id = id++;
-        console.log('====================================================');
-        console.log('LOG');
-        console.log('ID:' + this.id);
-        console.log('instantiate DataSource');
-        console.log(this.model.config.observers);
-        console.log('====================================================');
         // Add an observer to the fw/ObjectModel class that will observe updates and synchronize the DataSource
         this.model.addObserver('after', function(prop, value) { self.synchronize(this, prop); });
-        console.log('====================================================');
-        console.log('LOG');
-        console.log('ID:' + this.id);
-        console.log('observers bound');
-        console.log(this.model.config.observers);
-        console.log('====================================================');
         // Check if a defaultObject is defined
         if (ObjectModel.isInstance(this.config.defaultObject)) {
             this.defaultObject = this.config.defaultObject.getObject();
@@ -166,12 +152,6 @@ class DataSource extends Source {
      * @param {string} [property] - property of the element bound to the DataSource
      */
     bind() {
-        console.log('====================================================');
-        console.log('LOG');
-        console.log('ID:' + this.id);
-        console.log('binding DataSource');
-        console.log(this.model.config.observers);
-        console.log('====================================================');
         var self = this;
         var elements = arguments[0];
         var configModified = false;
@@ -314,10 +294,6 @@ class DataSource extends Source {
                 addElement(element);
             }
         }
-        console.log('+++++++++++++++++++++++++++++++++++++++++++++++++++++++');
-        console.log('LOG');
-        console.log('Process Element DataSource:' + this.id);
-        console.log(this.model.config.observers);
         // Check if we bind an array of elements
         if (elements instanceof Array) {
             for (n = 0, l = elements.length; n < l; n++) {
@@ -331,9 +307,6 @@ class DataSource extends Source {
             this.model = this.model.extend(config);
             this.source = new this.model(this.source.getObject());
         }
-        console.log('after:' + this.elements.length);
-        console.log(this.model.config.observers);
-        console.log('+++++++++++++++++++++++++++++++++++++++++++++++++++++++');
     }
     /**
      * Unbind element(s) from the DataSource
@@ -375,10 +348,6 @@ class DataSource extends Source {
                 element.dataSource = null;
             }
         }
-        console.log('+++++++++++++++++++++++++++++++++++++++++++++++++++++++');
-        console.log('LOG');
-        console.log('unbind DataSource:' + this.id);
-        console.log('before:' + this.elements.length);
         // Check if we bind an array of elements
         if (elements instanceof Array) {
             for (n = 0, l = elements.length; n < l; n++) {
@@ -387,8 +356,6 @@ class DataSource extends Source {
         } else {
             processElement(arguments[0]);
         }
-        console.log('after:' + this.elements.length);
-        console.log('+++++++++++++++++++++++++++++++++++++++++++++++++++++++');
     }
     /**
      * Set value to a property of DataSource

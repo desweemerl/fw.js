@@ -30,7 +30,7 @@ var allTypes = [FwCurrency, FwNumber, FwInteger, FwDate, FwTime, FwTimestamp, 'A
  * @property {function} [set] - function(value) set function assigned to the field, acting as value transformer before storing value in the object
  * @property {function} [get] - get function assigned to the field, return a value when retrieving a property from the object
  * @property {Object} [defaultValue] - field default value
- * @property {<fw/validator/Validator>.[]} [validators] - validators assigned to the field
+ * @property {fw/validator/Validator[]} [validators] - validators assigned to the field
  * @property {function|Object} [observer] - equivalent to observer.after if a function is defined
  * @property {function} [observer.before] - function(value, flag) observer triggered before assiging a value to the field
  * @property {function} [observer.after] - function(value, flag) observer triggered after assigning a value to the field

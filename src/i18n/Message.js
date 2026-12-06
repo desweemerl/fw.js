@@ -15,7 +15,7 @@ var types = require('../types');
  * @param {Object} [config] - the configuration object parameter
  * @param {string} [config.message] - message content
  * @param {Object} [config.args] - arguments associated with the message
- * @param {Object|string|Array]} [config.i18n] - defined the dictionary(ies) which the message use
+ * @param {Object|string|Array} [config.i18n] - defined the dictionary(ies) which the message use
  * @param {string} [config.locale] - locale under en(_US) format
  */
 class Message {

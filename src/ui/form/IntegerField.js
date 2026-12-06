@@ -50,7 +50,7 @@ class FwIntegerField extends EditableFormElement {
      * @private
      */  
     initialize() {
-        super.initialize();:
+        super.initialize();
 
         this.originalValue = null;
         this.required = this.config.required || false;

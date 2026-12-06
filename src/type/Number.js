@@ -90,7 +90,7 @@ class FwNumber {
     /**
      * Get the number
      * @method getNumber
-     * @return
+     * @return {number|null}
      */
     getNumber() {
         return this.value === null ? null : this.value[0] * Math.pow(10, this.value[1]);

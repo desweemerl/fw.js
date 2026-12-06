@@ -4,7 +4,7 @@
   "description": "FW.js Web Application Framework",
   "author": "Ludovic Desweemer",
   "license": "MIT",
-  "main": "Gruntfile.js",
+  "main": "src/Core.js",
   "bin": {
     "fwjs": "./bin/fwjs"
   },
@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "bl": "^1.1.2",
+    "browserify": "^13.0.0",
     "colors": "^1.1.2",
     "commander": "^2.9.0",
     "babelify": "7.2.0",

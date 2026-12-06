@@ -388,7 +388,7 @@ class FwElement {
     /**
      * Add event(s) to the event emitter
      * @method on
-     * @param {string, string[]} event - event(s) to be registered
+     * @param {string|string[]} event - event(s) to be registered
      * @param {function} listener - listener attached to the event
      */
     onEvent(event, listener) {

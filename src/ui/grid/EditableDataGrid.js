@@ -638,7 +638,7 @@ class EditableDataGrid extends ArrayElement {
             buttonNode = childNode.parentNode.parentNode;
             node = buttonNode.parentNode;
             inputNode = node.getElementsByTagName('input')[0];
-        } else if (childNode.parentNode.classList.contains('fw-editabledatagrid-timestampfield-date') {
+        } else if (childNode.parentNode.classList.contains('fw-editabledatagrid-timestampfield-date')) {
             node = childNode.parentNode.parentNode;
             inputNodes = node.getElementsByTagName('input');
         } else if (childNode.parentNode.classList.contains('fw-editabledatagrid-timestampfield-time')) {

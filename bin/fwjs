@@ -33,7 +33,7 @@ program
     .option('-c, --config [configPath]', 'Path to config file')
     .option('-d, --debug', 'Debug mode (add source map)')
     .option('-j, --jshint', 'Check syntax with jshint')
-    .option('-p, --paths', 'Directories that browserify searches when looking for modules')
+    .option('-p, --paths <paths>','Directories that browserify searches when looking for modules')
     .option('-u, --uglify', 'Uglify the output')
     .option('-w, --watch', 'Watch source change')
     .option('--es6', 'Generate Javascript syntax compatible with ES6')
@@ -77,6 +77,21 @@ function info(tag, message) {
     }
 }
 
+// Resolve a Babel plugin or preset from fwjs's own dependencies first, so that
+// the application doesn't have to install them. Unresolved names are left to Babel.
+function resolveBabelModule(prefix, name) {
+    var candidates = [prefix + name, name];
+    var n, l;
+
+    for (n = 0, l = candidates.length; n < l; n++) {
+        try {
+            return require.resolve(candidates[n]);
+        } catch (ex) {}
+    }
+
+    return name;
+}
+
 function loadConfig(configPath) {
     if (isFile(configPath)) {
         try {
@@ -114,8 +129,17 @@ function run(entry, target, options) {
         if (value) {
             config[key] = value instanceof Array ?
                 (config[key] instanceof Array ? config[key].concat(value) : value) :
-                value;    
+                value;
         }
+    }
+
+    // Positional arguments take precedence over the config file
+    if (entry) {
+        config.entry = entry;
+    }
+
+    if (target) {
+        config.target = target;
     }
 
     babelPresets = config.babelPresets || [],
@@ -124,7 +148,7 @@ function run(entry, target, options) {
 
     if (config.es6) {
         if (index !== -1) {
-            config.es6.splice(index, 1);
+            babelPresets.splice(index, 1);
         }
 
         if (config.uglify) {
@@ -208,8 +232,8 @@ function run(entry, target, options) {
 
     bs.transform(babelify.configure({
         sourceMaps:    false, // This prevents breakpoint line issue on chromium
-        presets:       babelPresets,
-        plugins:       babelPlugins,
+        presets:       babelPresets.map(function(name) { return resolveBabelModule('babel-preset-', name); }),
+        plugins:       babelPlugins.map(function(name) { return resolveBabelModule('babel-plugin-', name); }),
     }));
 
     bundle();

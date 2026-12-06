@@ -91,7 +91,7 @@ class FwInteger {
     /**
      * Get the integer
      * @method getInteger
-     * @return
+     * @return {number|null}
      */
     getInteger() {
         return this.value === null ? null : this.value[0] * Math.pow(10, this.value[1]);
